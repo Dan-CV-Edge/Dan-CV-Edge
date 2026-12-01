@@ -1,126 +1,31 @@
-# Danil Abdrakhmanov
+# Данил Абдрахманов
 
-## Edge AI / Embedded ML / Computer Vision Engineer
+**Встраиваемое компьютерное зрение · Edge AI · АСУ ТП**
 
-I develop and deploy computer vision models on embedded platforms with hardware NPU acceleration.
+Разрабатываю системы компьютерного зрения для встраиваемого Linux. На реальном железе измеряю, как выбор модели и среды выполнения влияет на задержку, частоту обработки кадров и энергопотребление. Учусь в магистратуре СПбГЭТУ «ЛЭТИ» и разрабатываю автономный модуль технического зрения для ВКР. На стажировке по АСУ ТП работаю с видеопотоком RTSP для мониторинга производственной линии.
 
-My main interests are neural network quantization, embedded inference, performance profiling, energy-efficient computer vision and robotic systems.
+## Проекты
 
-## About me
+| Проект | Что сделал и измерил |
+| --- | --- |
+| [Сегментация пола на Radxa](https://github.com/Dan-CV-Edge/radxa-floor-segmentation-benchmark) | Сравнил четыре режима сегментации пола в конвейере стереонавигации на Radxa Cubie A7A. При обработке записи выбранный режим Floor 256 показал **9,87 кадра/с, 117,2 мс задержки обработки по p95 и 0,734 Дж/кадр**. Из 596 обработанных кадров пустая маска получилась в 20 случаях, у Floor 224 — в 68. |
+| [Бенчмарк NPU Allwinner A733](https://github.com/Dan-CV-Edge/a733-edge-ai-benchmark) | Написал бенчмарк на C с VIPLite и скрипты на Python для анализа квантованных моделей YOLO, Fast-SCNN и DeepLabV3. В опубликованном исследовании инференс в UINT8 на NPU был **до 15,8 раза быстрее** базового запуска на CPU. Косинусное сходство выходов составило **не менее 0,997**. |
+| [Распознавание жестов на Radxa](https://github.com/Dan-CV-Edge/radxa-stereo-gesture-interface) | Сделал 2D-трекер кисти, который локально обрабатывает видео и передаёт координаты кисти и состояние жеста «щипок» в JSON. Сравнил несколько движков на одной записи. Пара Lite-моделей для детекции кисти и поиска ключевых точек показала **34,05 кадра/с** с MNN и **32,96 кадра/с** с TFLite/XNNPACK на двух ядрах Cortex-A76. |
+| [АСУ дренажной насосной станции](https://github.com/Dan-CV-Edge/Drainage-Pumping-Station-Automation-System-VEDA-PLC-HMI) | Учебный проект системы управления двумя насосами с ПЛК VEDA, панелью оператора и Modbus TCP. В репозитории есть электрические схемы, перечни сигналов, спецификации оборудования и требования к управлению и аварийной защите. |
 
-- Master's student at Saint Petersburg Electrotechnical University “LETI”
-- Embedded AI and computer vision researcher
-- Experience with Allwinner A733 NPU and Acuity Toolkit
-- Experience with ROS2, PLCs, industrial automation and robotic systems
-- Interested in Edge AI, embedded Linux, robotics and autonomous platforms
+## Текущая работа
 
-## Core skills
+Разрабатываю конвейер семантической навигации мобильного робота на Radxa Cubie A7A. Он объединяет сегментацию пола, оценку глубины по стереопаре, детекцию объектов и локальное планирование пути. В бенчмарке сегментации показано, как я выбрал режим для дальнейших испытаний с движущейся камерой.
 
-### Edge AI and Computer Vision
+**Инструменты** · Python, C, OpenCV, ONNX Runtime, TensorFlow Lite, Acuity Toolkit, VIPLite, встраиваемый Linux, V4L2, ПЛК VEDA, Modbus TCP.
 
-- PyTorch
-- OpenCV
-- ONNX / ONNX Runtime
-- YOLOv8 / YOLO11
-- Fast-SCNN
-- DeepLabV3+
-- Model quantization and deployment
+## Публикация
 
-### Model Optimization
+*Экспериментальное исследование методов квантования нейросетей на встраиваемом нейросетевом ускорителе (платформа Allwinner A733)*. Наукосфера, 2026. [DOI и полный текст](https://doi.org/10.5281/zenodo.20759171)
 
-- Post-Training Quantization (PTQ)
-- Quantization-Aware Training (QAT)
-- UINT8 and INT16 inference
-- NPU/CPU latency profiling
-- Power and thermal measurements
-- Benchmark design and reproducible experiments
+## Контакты
 
-### Embedded and Robotics
-
-- Allwinner A733
-- Vivante NPU
-- Acuity Toolkit
-- Embedded Linux
-- ROS2
-- Stereo vision
-- Semantic navigation
-- Microcontrollers and PWM
-- PLC and industrial automation
-
-## Selected results
-
-- Up to **59+ FPS** for YOLO inference on Allwinner A733 NPU
-- Up to **15.8× speedup** compared with CPU/FP32 inference
-- Incremental inference power of approximately **0.65–1.03 W**
-- Quantized model output cosine similarity up to **0.997–1.000**
-- Published research on neural network quantization for embedded NPU
-- Research article on energy efficiency currently under review
-
-## Featured projects
-
-### [A733 Edge AI Benchmark](https://github.com/Dan-CV-Edge/a733-edge-ai-benchmark)
-
-Benchmarking computer vision models on the Allwinner A733 embedded NPU.
-
-- YOLOv8, YOLO11, YOLOv26
-- Fast-SCNN and DeepLabV3+
-- UINT8, INT16 and PCQ quantization
-- Latency, accuracy and power analysis
-- Single-frame profiling methodology
-
-### Semantic Stereo Navigation
-
-Research project for a mobile robot based on:
-
-- Stereo camera
-- YOLO11 inference on embedded NPU
-- Region-of-interest depth estimation
-- ROS2
-- Semantic local costmap
-- Autonomous obstacle avoidance
-
-Project repository is under development.
-
-### [Drainage Pumping Station Automation](https://github.com/Dan-CV-Edge/Drainage-Pumping-Station-Automation-System-VEDA-PLC-HMI)
-
-Engineering project for an automated two-pump drainage station.
-
-- VEDA PLC
-- HMI
-- Modbus TCP
-- Automatic and manual control modes
-- Sensor monitoring
-- Emergency protection logic
-- Electrical and technical documentation
-  
-### [Radxa Stereo Gesture Interface](https://github.com/Dan-CV-Edge/radxa-stereo-gesture-interface)
-
-Early-stage wearable stereo-vision interface for local hand-gesture recognition and device control on Radxa Cubie A7A.
-
-- Stereo camera processing
-- 3D hand localization
-- Hand gesture recognition
-- C++ and OpenCV
-- ROS2 integration
-- Optional near-infrared mode
-- Local edge-AI inference without cloud processing
-## Publications
-
-1. **Experimental Study of Neural Network Quantization Methods on an Embedded Neural Network Accelerator: Allwinner A733 Platform**  
-   Published in *Naukosfera*, 2026.  
-   DOI: [10.5281/zenodo.20759171](https://doi.org/10.5281/zenodo.20759171)
-
-2. **Experimental Evaluation of the Energy Efficiency of Computer Vision Models on an Embedded Neural Network Accelerator: Allwinner A733 Platform**  
-   Manuscript under review.
-
-## Currently working on
-
-- Semantic stereo navigation on an embedded single-board computer
-- ROI-based stereo depth estimation
-- ROS2/Nav2 integration
-- Energy-efficient edge inference
-- Reproducible benchmarking of embedded NPU platforms
-- Wearable stereo-vision interface for gesture-based control
+[Почта](mailto:Abdraxmanov_03@list.ru) · [ORCID](https://orcid.org/0009-0001-6397-0245)
 
 ## Contact
 
